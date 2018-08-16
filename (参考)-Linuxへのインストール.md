@@ -92,7 +92,7 @@ sudo winetricks --self-update
 [Winetricks][]を手動インストールしたので, 下記コマンドで起動する。
 
 ```
-wintricks
+winetricks
 ```
 
 起動後はほぼFedoraの場合と同様だが, [Ubuntu][]の場合は文字化けが発生するため注意。
