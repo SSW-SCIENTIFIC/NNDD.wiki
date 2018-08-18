@@ -3,16 +3,16 @@
 
 基本
 ----
-Adobe Airが[Wine][]上で動作するため, NNDD+DMC on Adobe Air on Wine on Linuxの構成で一応動作すると思われる。
+Adobe AIRが[Wine][]上で動作するため, NNDD+DMC on AIR on Wine on Linuxの構成で一応動作すると思われる。
 
 ![NNDD+DMC on Ubuntu LTS](images/ubuntu/ubuntu.png)
 
 [Fedora][]
 ----------
 ### [Wine][]のインストール
-Fedoraは公式レポジトリ(fedora-updates)に必要なものが全て含まれているので, 下記コマンドでインストールする.
+[Fedora][]は公式レポジトリ(fedora-updates)に必要なものが全て含まれているので, 下記コマンドでインストールする.
 
-```
+```sh
 sudo dnf install wine wine-mono winetricks mingw32-wine-gecko mingw64-wine-gecko
 sudo winetricks --self-update
 ```
@@ -20,7 +20,7 @@ sudo winetricks --self-update
 インストール後, 再起動をしておく。
 
 ### Adobe AIRのインストール
-Adobe AIRはGUIでインストールしようとすると上手くいかないらしいので, Winetricks経由でインストールする。
+Adobe AIRはGUIでインストールしようとすると上手くいかないらしい([Winetricks/winetricks#821][])ので, [Winetricks][]経由でインストールする。
 
 Winetricksを起動するとまず次のような警告が表示される。
 
@@ -64,22 +64,22 @@ AIRのインストールを開始すると次のエラーメッセージのよ�
 ### [Wine][]のインストール
 [Ubuntu][]ではまず32bitアーキテクチャを有効にする必要がある。
 
-```
+```sh
 sudo dpkg --add-architecture i386 
 ```
 
 また[Ubuntu LTS][Ubuntu]の標準レポジトリに含まれている[Wine][]はバージョンが古いため, [公式ページのドキュメント](https://wiki.winehq.org/Ubuntu)に従いリポジトリを指定して最新版の[Wine][]をインストールする。
 
-```
+```sh
 wget -nc https://dl.winehq.org/wine-builds/Release.key
 sudo apt-key add Release.key
 sudo apt-add-repository https://dl.winehq.org/wine-builds/ubuntu/
 sudo apt-get install --install-recommends winehq-stable
 ```
 
-更に, [Winetricks][]も古いバージョンが提供されており, かつ`--self-update`オプションが無効にされているため, こちらも[公式のREADME](https://github.com/Winetricks/winetricks)に従って最新のものをインストールしておく必要がある。
+更に, [Winetricks][]も古いバージョンが提供されており, かつ`--self-update`オプションが無効にされているため, こちらも[公式のREADME][Winetricks]に従って最新のものをインストールしておく必要がある。
 
-```
+```sh
 wget https://raw.githubusercontent.com/Winetricks/winetricks/master/src/winetricks
 chmod +x winetricks
 sudo mv winetricks /usr/local/bin
@@ -91,7 +91,7 @@ sudo winetricks --self-update
 ### Adobe AIRのインストール
 [Winetricks][]を手動インストールしたので, 下記コマンドで起動する。
 
-```
+```sh
 winetricks
 ```
 
@@ -99,7 +99,7 @@ winetricks
 インストールの操作が行いにくいもののとりあえず実用上特に問題は起こっていない。
 
 ### NNDD+DMCのインストール
-こちらも文字化けが起こることを除いてFedoraの場合とほぼ同様である。
+こちらも文字化けが起こることを除いて[Fedora][]の場合とほぼ同様である。
 
 #### 初回起動時の注意
 [Ubuntu][]の場合は初回起動時に文字化けした状態で起動し, ログインが正常に行えない。
@@ -109,6 +109,7 @@ winetricks
 
 [Wine]: https://www.winehq.org/
 [Winetricks]: https://github.com/Winetricks/winetricks
+[Winetricks/winetricks#821]: https://github.com/Winetricks/winetricks/issues/821
 [Fedora]: https://getfedora.org/
 [Ubuntu]: https://www.ubuntu.com/
 [NNDD+DMC]: https://github.com/SSW-SCIENTIFIC/NNDD/releases/latest
